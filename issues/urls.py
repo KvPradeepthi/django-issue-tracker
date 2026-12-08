@@ -10,4 +10,5 @@ urlpatterns = [
     path("issues/<int:pk>/", views.issue_detail, name="detail"),
     path("issues/<int:pk>/edit/", views.issue_update, name="update"),
     path("issues/<int:pk>/delete/", views.issue_delete, name="delete"),
+    path("issues/<int:pk>/status/", views.issue_update_status, name="update-status"),
 ]

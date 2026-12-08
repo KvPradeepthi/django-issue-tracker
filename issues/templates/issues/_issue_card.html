@@ -10,5 +10,16 @@
       <span>Updated {{ issue.updated_at|timesince }} ago</span>
     </div>
   </div>
-  <span class="status-select status-{{ issue.status }}">{{ issue.get_status_display }}</span>
+  <form class="status-form" method="post" action="{% url 'issues:update-status' issue.pk %}"
+        hx-post="{% url 'issues:update-status' issue.pk %}" hx-target="#issue-{{ issue.pk }}" hx-swap="outerHTML">
+    {% csrf_token %}
+    <label class="sr-only" for="status-{{ issue.pk }}">Status for {{ issue.title }}</label>
+    <select id="status-{{ issue.pk }}" name="status" class="status-select status-{{ issue.status }}"
+            onchange="this.form.requestSubmit()">
+      {% for value, label in issue.Status.choices %}
+        <option value="{{ value }}" {% if issue.status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button class="button button-muted" type="submit">Update status</button></noscript>
+  </form>
 </article>
