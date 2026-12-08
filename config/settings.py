@@ -1,7 +1,5 @@
 import os
 from pathlib import Path
-
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv("SECRET_KEY", "local-development-key-change-me")
@@ -62,6 +60,8 @@ if os.getenv("DB_ENGINE", "sqlite").lower() == "postgres":
             "HOST": os.getenv("DB_HOST", "db"),
             "PORT": os.getenv("DB_PORT", "5432"),
             "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
+            "OPTIONS": {"connect_timeout": 5},
         }
     }
 else:
