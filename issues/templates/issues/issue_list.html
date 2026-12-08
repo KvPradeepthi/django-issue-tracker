@@ -8,5 +8,27 @@
     <p class="muted">Track, prioritize, and resolve the work that matters.</p>
   </div>
 </section>
+<form class="filters" method="get" action="{% url 'issues:list' %}">
+  <label class="search-field">
+    <span class="sr-only">Search issues</span>
+    <span aria-hidden="true">⌕</span>
+    <input type="search" name="q" value="{{ query }}" placeholder="Search issues...">
+  </label>
+  <label>
+    <span class="sr-only">Filter by status</span>
+    <select name="status" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      {% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>
+    <span class="sr-only">Filter by priority</span>
+    <select name="priority" aria-label="Filter by priority">
+      <option value="">All priorities</option>
+      {% for value, label in priorities %}<option value="{{ value }}" {% if selected_priority == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="button button-muted" type="submit">Filter</button>
+</form>
 {% include "issues/_issue_list.html" %}
 {% endblock %}

@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -7,7 +8,26 @@ from .models import Issue
 
 def issue_list(request):
     issues = Issue.objects.all()
-    return render(request, "issues/issue_list.html", {"issues": issues})
+    query = request.GET.get("q", "").strip()
+    status = request.GET.get("status", "")
+    priority = request.GET.get("priority", "")
+
+    if query:
+        issues = issues.filter(Q(title__icontains=query) | Q(description__icontains=query))
+    if status in Issue.Status.values:
+        issues = issues.filter(status=status)
+    if priority in Issue.Priority.values:
+        issues = issues.filter(priority=priority)
+
+    context = {
+        "issues": issues,
+        "query": query,
+        "selected_status": status,
+        "selected_priority": priority,
+        "statuses": Issue.Status.choices,
+        "priorities": Issue.Priority.choices,
+    }
+    return render(request, "issues/issue_list.html", context)
 
 
 def issue_create(request):
