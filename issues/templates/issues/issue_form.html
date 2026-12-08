@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{% if is_create %}New issue{% else %}Edit issue{% endif %} · Issue Tracker{% endblock %}
+{% block content %}
+<a class="back-link" href="{% if is_create %}{% url 'issues:list' %}{% else %}{{ issue.get_absolute_url }}{% endif %}">← Back</a>
+<section class="form-panel">
+  <p class="eyebrow">{% if is_create %}ADD TO WORKSPACE{% else %}ISSUE #{{ issue.pk }}{% endif %}</p>
+  <h1>{% if is_create %}Create an issue{% else %}Edit issue{% endif %}</h1>
+  <p class="muted">Give the issue a clear title and enough detail to get started.</p>
+  <form method="post" class="issue-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+        {% if field.errors %}<div class="field-error">{{ field.errors }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">{% if is_create %}Create issue{% else %}Save changes{% endif %}</button>
+      <a class="button button-muted" href="{% if is_create %}{% url 'issues:list' %}{% else %}{{ issue.get_absolute_url }}{% endif %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

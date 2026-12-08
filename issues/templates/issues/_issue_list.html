@@ -1,0 +1,17 @@
+<section id="issue-list" aria-live="polite">
+  <div class="list-summary"><strong>{{ issues|length }}</strong> issue{{ issues|length|pluralize }}</div>
+  {% if issues %}
+    <div class="issue-list">
+      {% for issue in issues %}
+        {% include "issues/_issue_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">✓</span>
+      <h2>No issues found</h2>
+      <p class="muted">Try changing your filters, or create an issue to get started.</p>
+      <a class="button button-primary" href="{% url 'issues:create' %}">Create an issue</a>
+    </div>
+  {% endif %}
+</section>

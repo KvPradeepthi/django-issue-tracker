@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Issue Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'issues/styles.css' %}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'issues:list' %}"><span class="brand-mark">I</span> Issue Tracker</a>
+    <a class="button button-primary" href="{% url 'issues:create' %}">New issue <span aria-hidden="true">+</span></a>
+  </header>
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">A small, focused space to keep work moving.</footer>
+</body>
+</html>

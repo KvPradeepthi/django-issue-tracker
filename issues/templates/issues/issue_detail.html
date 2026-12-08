@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ issue.title }} · Issue Tracker{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'issues:list' %}">← All issues</a>
+<article class="detail-panel">
+  <div class="detail-topline">
+    <p class="eyebrow">ISSUE #{{ issue.pk }} · CREATED {{ issue.created_at|date:"M j, Y" }}</p>
+    <span class="priority priority-{{ issue.priority }}">{{ issue.get_priority_display }} priority</span>
+  </div>
+  <h1>{{ issue.title }}</h1>
+  <div class="detail-status">
+    <span class="muted">Status</span>
+    <span class="status-select status-{{ issue.status }}">{{ issue.get_status_display }}</span>
+  </div>
+  <section class="description-block">
+    <h2>Description</h2>
+    <p>{% if issue.description %}{{ issue.description|linebreaksbr }}{% else %}<span class="muted">No description provided.</span>{% endif %}</p>
+  </section>
+  <div class="detail-actions">
+    <a class="button button-primary" href="{% url 'issues:update' issue.pk %}">Edit issue</a>
+    <form method="post" action="{% url 'issues:delete' issue.pk %}" onsubmit="return confirm('Delete this issue?');">
+      {% csrf_token %}
+      <button class="button button-danger" type="submit">Delete</button>
+    </form>
+  </div>
+</article>
+{% endblock %}
